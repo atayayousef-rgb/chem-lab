@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مختبر نشاط الفلزات</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--bg:#e9edef;--ink:#152026;--card:#fff;--line:#c3cdd2;--acc:#0b6e75;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#11191d;--ink:#e6eef1;--card:#1a252a;--line:#334349;--acc:#4fc0c6;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#11191d;--ink:#e6eef1;--card:#1a252a;--line:#334349;--acc:#4fc0c6;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'IBM Plex Sans Arabic',Tahoma,sans-serif}
+main{max-width:560px;margin:auto;padding:16px}h1{font-size:1.5rem;margin:0 0 10px}
+canvas{width:100%;display:block;border-radius:8px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:700}
+#info{background:var(--card);border-right:4px solid var(--acc);padding:10px 14px}#eq{direction:ltr;text-align:center;font-weight:700}
+</style></head><body><main>
+<h1>مختبر نشاط الفلزات</h1>
+<canvas id="c" width="640" height="600" aria-label="كأس التجربة"></canvas>
+<div class="row" id="liq"></div><div class="row" id="met"></div>
+<div id="info" aria-live="polite">اختر السائل، ثم اضغط على فلز لإسقاطه في الكأس.</div>
+</main><script>
+// name, symbol, color, density, [water rate, acid rate], charge, flame
+const M=[['ليثيوم','Li','#b9bcbd',.53,[.3,.65],1],['صوديوم','Na','#cdd0cf',.97,[.6,.9],1,'255,180,30'],['بوتاسيوم','K','#b7b9c4',.86,[.9,1],1,'185,120,255'],['كالسيوم','Ca','#b8b6a8',1.55,[.35,.8],2],['مغنيسيوم','Mg','#c4c8ca',1.74,[.03,.6],2],['ألمنيوم','Al','#d5d9db',2.7,[0,.35],3],['خارصين','Zn','#9ca6ad',7.1,[0,.25],2],['حديد','Fe','#6d6c6a',7.9,[0,.12],2],['نحاس','Cu','#b8683f',8.9,[0,0],2],['فضة','Ag','#e3e3df',10.5,[0,0],1]];
+const g=c.getContext('2d');let acid=0,m=null,t=0,x=320,y=40,vx=0,mass=1,temp=25,pink=0,B=[],last=0;
+function btn(box,txt,fn){const b=document.createElement('button');b.textContent=txt;b.onclick=()=>
